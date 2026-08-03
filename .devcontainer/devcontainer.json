@@ -3,7 +3,7 @@
   "image": "mcr.microsoft.com/devcontainers/python:3.12-bookworm",
   
   // Stay with minimal Python package install so we can fix the terminal prompt
-  "postCreateCommand": "bash .devcontainer/post_create.sh",
+  "postCreateCommand": "pip install --upgrade pip",
   //"postCreateCommand": "pip install --upgrade pip && pip install jupyter ipykernel numpy pandas matplotlib",
 
   // Fix the prompt on every restart
