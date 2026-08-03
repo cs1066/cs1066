@@ -46,10 +46,12 @@ MAIN_ZIP_PATH = '/archive/refs/heads/main.zip'
 
 def determine_dst(module, item):
     """Determine the destination directory for a given file item"""
-    # In CS1066, we move the classnotes files (cnXX.ipynb) into
-    # their own special directory.
+    # In CS1066, we move the classnotes files (cnXX.ipynb) and
+    # section notes (secXX.ipynb) into the classnotes directory.
     if re.match(r"^cn\d{2}\.ipynb$", item):
         return os.path.join('classnotes', item)
+    elif re.match(r"^sec\d{2}\.ipynb$", item):
+        return os.path.join('classnotes', item)  
     else:
         return os.path.join(module, item)
 
