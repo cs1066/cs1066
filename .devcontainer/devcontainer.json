@@ -1,13 +1,13 @@
 {
   "name": "Python Codespace",
   "image": "mcr.microsoft.com/devcontainers/python:3.12-bookworm",
-  
-  // Stay with minimal Python package install so we can fix the terminal prompt
-  "postCreateCommand": "pip install --upgrade pip",
-  //"postCreateCommand": "pip install --upgrade pip && pip install jupyter ipykernel numpy pandas matplotlib",
 
-  // Fix the prompt on every restart
-  "postStartCommand": "echo 'export PS1=\"\\w$ \"' >> ~/.bashrc",
+  "postCreateCommand": "pip install --upgrade pip && pip install -r requirements.txt",
+
+  // Simplify prompt.
+  "remoteEnv": {
+    "PROMPT_COMMAND": "PS1='\\w$ '"
+  },
 
   "customizations": {
     "vscode": {
@@ -16,7 +16,21 @@
         "ms-toolsai.jupyter",
         "ms-python.vscode-pylance"
         // NOTE: do NOT list GitHub Copilot or other AI extensions here
-      ]
+      ],
+      "settings": {
+        // Apply same prompt to terminals VS Code spawns.
+        "terminal.integrated.env.linux": {
+          "PROMPT_COMMAND": "PS1='\\w$ '"
+        },
+        "python.defaultInterpreterPath": "/usr/local/bin/python",
+
+        // Hide Debian's system python (3.11) from the kernel picker. With only one
+        // environment left, VS Code auto-selects it instead of asking.
+        "jupyter.kernels.excludePythonEnvironments": ["/usr/bin/python3"],
+
+        // Don't nudge students to build a venv they don't need.
+        "python.createEnvironment.trigger": "off"
+      }
     }
   }
 }
